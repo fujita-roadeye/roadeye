@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ロードアイ</title>
+<meta name="description" content="みんなの目で道の危険を共有する災害情報マップ">
+<meta name="theme-color" content="#0B1820">
+<meta name="apple-mobile-web-app-title" content="ロードアイ">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh;
+    display: grid; place-items: center; padding: 24px 16px;
+    background: #0B1820; color: #F4F7F9;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+    text-align: center;
+  }
+  img { width: 112px; height: 112px; border-radius: 24px; display: block; margin: 0 auto 18px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p { margin: 0 0 22px; color: #A9BAC5; font-size: 15px; line-height: 1.6; }
+  a.btn {
+    display: inline-block; background: #F4F7F9; color: #0B1820; font-weight: 700;
+    text-decoration: none; padding: 13px 28px; border-radius: 999px; font-size: 16px;
+  }
+  .warn { color: #FFB4AE; font-weight: 700; }
+  .guide { text-align: left; background: #14283A; border-radius: 14px; padding: 14px 16px; margin: 0 auto 22px; max-width: 340px; font-size: 14px; line-height: 1.7; }
+  .guide b { color: #FFC94A; }
+  .guide ul { margin: 6px 0 0; padding-left: 20px; }
+  .credit { margin-top: 28px; font-size: 12px; color: #6F8592; letter-spacing: .06em; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="">
+  <h1>ロードアイ</h1>
+  <p id="msg">ロードアイを開いています…</p>
+  <div class="guide" id="guide" hidden>
+    <b>このページをホーム画面に追加してください</b>
+    <ul>
+      <li>iPhone・iPad（Safari）：画面下の共有ボタン →「ホーム画面に追加」→「追加」</li>
+      <li>Android（Chrome）：右上の「︙」→「ホーム画面に追加」または「アプリをインストール」</li>
+    </ul>
+    追加したアイコンから開くと、ロードアイが自動で開きます。
+  </div>
+  <a class="btn" id="go" href="#">開かないときはこちら</a>
+  <p class="credit">作成：FUJITA KAZUYA</p>
+</main>
+<script>
+  /* ▼▼▼ ここにロードアイ本体のアドレス（末尾が /exec）を貼り付けてください ▼▼▼ */
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbwKDd2QXApRuGFruzxCS8pURvEPgbyQYgILhC1lNANwKf0zuoQw-Day3IAh4wbvflkf/exec';
+  /* ▲▲▲ ここまで ▲▲▲ */
+
+  var ok = /^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL.trim());
+  /* ホーム画面のアイコンから開いたときだけ、自動でロードアイへ移動する。
+     ブラウザで開いたときは移動せず、このページをホーム画面に追加できるようにする。 */
+  var fromHome = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if (ok) {
+    var go = document.getElementById('go');
+    go.href = APP_URL.trim();
+    if (fromHome) {
+      location.replace(APP_URL.trim());
+    } else {
+      document.getElementById('msg').textContent = 'みんなの目で道の危険を共有する災害情報マップ';
+      document.getElementById('guide').hidden = false;
+      go.textContent = 'ロードアイを開く';
+    }
+  } else {
+    var m = document.getElementById('msg');
+    m.className = 'warn';
+    m.textContent = '移動先のアドレスがまだ設定されていません。管理者に連絡してください。';
+    document.getElementById('go').hidden = true;
+  }
+</script>
+</body>
+</html>
